@@ -258,7 +258,7 @@ This is a pnpm monorepo in TypeScript (Node 22+).
 | [packages/checkout](packages/checkout) | `checkout.js`: a Preact popup in a shadow root that works under a strict CSP |
 | [packages/dashboard](packages/dashboard) | The React 19 + Vite + Tailwind dashboard, light theme, blue `#2563EB` |
 | [packages/cli](packages/cli) | The published `localpay` package: commands, start-up banner, and a bundle with checkout and dashboard assets |
-| [packages/shim-node](packages/shim-node) | `@localpay/shim-node`: points the official Node SDK at LocalPay |
+| [packages/shims](packages/shims) | `@localpay/shim-node`: points the official Node SDK at LocalPay |
 | [examples/](examples) | Express, Next.js, FastAPI and Django shops with tests |
 | [fixtures/](fixtures) | Contract fixtures and the recording and scrubbing harness for real test-mode responses |
 | [docs/site](docs/site) | The Starlight documentation site (guides and reference) |
