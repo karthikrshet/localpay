@@ -2,9 +2,9 @@ name: Release
 
 # Changesets opens a "Version packages" pull request. Merging it publishes
 # `localpay` and `@localpay/shim-node` to npm with provenance, from CI only.
+# Started by hand, because the packages are not published and every push failed here.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency: release-${{ github.ref }}
 
