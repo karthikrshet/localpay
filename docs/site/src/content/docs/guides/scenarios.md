@@ -6,10 +6,12 @@ description: Script whole payment stories in YAML and run them in CI.
 A scenario is a YAML file of steps plus expectations. Run it against a running LocalPay:
 
 ```bash
-npx localpay scenario run checkout-flaky.yaml    # exit code 1 if it fails
-npx localpay scenario run 08-busy-day            # a gallery scenario
-npx localpay scenario list
+pnpm localpay scenario run checkout-flaky.yaml    # exit code 1 if it fails
+pnpm localpay scenario run 08-busy-day            # a gallery scenario
+pnpm localpay scenario list
 ```
+
+> LocalPay is not on npm. Run `pnpm localpay` in a [clone of the repository](https://github.com/karthikrshet/localpay#quickstart).
 
 or from the **Scenarios** screen in the dashboard. Scenarios create real orders and
 payments in that server and send webhooks to your targets, so they exercise your app.

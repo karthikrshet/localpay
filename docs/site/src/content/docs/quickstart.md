@@ -8,8 +8,10 @@ You need Node.js 22 or newer.
 ## 1. Start LocalPay
 
 ```bash
-npx localpay --webhook http://127.0.0.1:3000/webhooks
+pnpm localpay --webhook http://127.0.0.1:3000/webhooks
 ```
+
+> LocalPay is not on npm. Run `pnpm localpay` in a [clone of the repository](https://github.com/karthikrshet/localpay#quickstart).
 
 It prints the API URL, a demo key pair and a dashboard link:
 
@@ -27,14 +29,13 @@ The dashboard link contains a one-time session token. Open that exact link.
 
 ## 2. Point your server at it
 
-**Node** — the SDK has no host option, so use the tiny shim:
+**Node** — the SDK has no host option, so change the address of its HTTP client:
 
 ```js
 import Razorpay from 'razorpay';
-import { pointAtLocalPay } from '@localpay/shim-node';
 
 const razorpay = new Razorpay({ key_id: 'rzp_test_LocalPayDemo01', key_secret: 'localpay_demo_secret' });
-if (process.env.LOCALPAY_URL) pointAtLocalPay(razorpay, process.env.LOCALPAY_URL);
+if (process.env.LOCALPAY_URL) razorpay.api.rq.defaults.baseURL = process.env.LOCALPAY_URL;
 
 const order = await razorpay.orders.create({ amount: 49900, currency: 'INR', receipt: 'order-1' });
 ```

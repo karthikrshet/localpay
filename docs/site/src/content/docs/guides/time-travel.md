@@ -7,9 +7,11 @@ Every timestamp in LocalPay comes from one clock. Moving it forward runs everyth
 was scheduled in between, such as processing pending refunds.
 
 ```bash
-npx localpay time advance 3d     # also 45s, 30m, 2h, 1w, 1d12h
-npx localpay time                # show emulator time
+pnpm localpay time advance 3d     # also 45s, 30m, 2h, 1w, 1d12h
+pnpm localpay time                # show emulator time
 ```
+
+> LocalPay is not on npm. Run `pnpm localpay` in a [clone of the repository](https://github.com/karthikrshet/localpay#quickstart).
 
 The **Time** screen in the dashboard does the same. Time only moves forward, so the event
 log always stays in order.

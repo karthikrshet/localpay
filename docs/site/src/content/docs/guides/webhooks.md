@@ -6,8 +6,10 @@ description: Signed deliveries, retries, replay and fault injection.
 Add one or more targets when you start LocalPay, or later in **Settings**:
 
 ```bash
-npx localpay --webhook http://127.0.0.1:3000/webhooks --webhook-secret my_webhook_secret
+pnpm localpay --webhook http://127.0.0.1:3000/webhooks --webhook-secret my_webhook_secret
 ```
+
+> LocalPay is not on npm. Run `pnpm localpay` in a [clone of the repository](https://github.com/karthikrshet/localpay#quickstart).
 
 ## What is sent
 

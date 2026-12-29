@@ -6,8 +6,10 @@ description: Capture a session once, replay its webhooks against your handler in
 Record a session while you click through your app:
 
 ```bash
-npx localpay --record session.jsonl
+pnpm localpay --record session.jsonl
 ```
+
+> LocalPay is not on npm. Run `pnpm localpay` in a [clone of the repository](https://github.com/karthikrshet/localpay#quickstart).
 
 (or download it later from **Settings → Download this session**). The file is LocalPay's
 event log: one JSON object per line, with every entity snapshot.
@@ -15,7 +17,7 @@ event log: one JSON object per line, with every entity snapshot.
 Replay its webhooks against your handler, for example in CI:
 
 ```bash
-npx localpay replay session.jsonl --webhook http://127.0.0.1:3000/webhooks
+pnpm localpay replay session.jsonl --webhook http://127.0.0.1:3000/webhooks
 ```
 
 Every webhook from the recording is sent again, in the recorded order, signed with

@@ -50,7 +50,7 @@ export function pointAtLocalPay<T extends Razorpay>(client: T, baseUrl: string =
         data: {
           error: {
             code: 'SERVER_ERROR',
-            description: `Could not reach LocalPay at ${url}. Is it running? Start it with: npx localpay (${err.message ?? 'network error'})`,
+            description: `Could not reach LocalPay at ${url}. Is it running? Start it with: pnpm localpay (${err.message ?? 'network error'})`,
             source: 'NA',
             step: 'NA',
             reason: 'localpay_unreachable',
