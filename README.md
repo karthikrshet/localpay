@@ -3,13 +3,15 @@
 **Test your Razorpay integration offline. No keys, no ngrok, every edge case one click away.**
 
 [![CI](https://github.com/karthikrshet/localpay/actions/workflows/ci.yml/badge.svg)](https://github.com/karthikrshet/localpay/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/localpay)](https://www.npmjs.com/package/localpay)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-<a href="docs/assets/localpay-demo.mp4"><img src="docs/assets/localpay-demo.gif" alt="LocalPay in 23 seconds: npx localpay starts the server, the test checkout fails a UPI payment and then pays, signed webhooks arrive at localhost, and time travel jumps 30 days" width="720"></a>
+<a href="docs/assets/localpay-demo.mp4"><img src="docs/assets/localpay-demo.gif" alt="LocalPay in 23 seconds: the server starts, the test checkout fails a UPI payment and then pays, signed webhooks arrive at localhost, and time travel jumps 30 days" width="720"></a>
 
 <sub>▶ The preview is silent. Click it for the full 1080p video with sound
 (<a href="docs/assets/localpay-demo.mp4">localpay-demo.mp4</a>, 23 s).</sub>
+
+> **New project? Use [SandPay](https://github.com/karthikrshet/SandPay).** It grew out of LocalPay, covers Razorpay and 14 more
+> gateways, and installs with one command. LocalPay stays here and is tested every night.
 
 ## What is LocalPay?
 
@@ -34,10 +36,12 @@ it, only a deterministic model of Razorpay's public API.
 
 ## Quickstart
 
-**1. Start LocalPay** (Node.js 22 or newer):
+**1. Start LocalPay** (Node.js 22 or newer, and [pnpm](https://pnpm.io/installation)). It is not on npm, so it runs from a clone:
 
 ```bash
-npx localpay --webhook http://127.0.0.1:3000/webhooks
+git clone https://github.com/karthikrshet/localpay && cd localpay
+pnpm install && pnpm build
+pnpm localpay --webhook http://127.0.0.1:3000/webhooks
 ```
 
 It prints the API URL, the checkout script, a dashboard link and a demo key pair:
@@ -46,9 +50,8 @@ It prints the API URL, the checkout script, a dashboard link and a demo key pair
 **2. Point your server's SDK at it.** This is one line:
 
 ```js
-// Node: the SDK has no host option, so use the tiny shim
-import { pointAtLocalPay } from '@localpay/shim-node';
-pointAtLocalPay(razorpay, 'http://127.0.0.1:4010');
+// Node: the SDK has no host option, so change the address of its HTTP client
+razorpay.api.rq.defaults.baseURL = 'http://127.0.0.1:4010';
 ```
 
 ```python
@@ -210,18 +213,8 @@ lists them all.
 
 ## In CI
 
-- **GitHub Action:**
-
-  ```yaml
-  - uses: karthikrshet/localpay/action@v0
-    id: localpay
-    with:
-      webhook: http://127.0.0.1:3000/webhooks
-      scenario: 01-happy-path   # optional; fails the step if the scenario fails
-  - run: npm test
-    env:
-      LOCALPAY_URL: ${{ steps.localpay.outputs.url }}
-  ```
+- **GitHub Actions:** [SandPay](https://github.com/karthikrshet/SandPay) is easier here. The action in this repository needs
+  the npm package, which is not published.
 
 - **Docker:** a distroless, non-root image that runs with a read-only root filesystem:
 
@@ -230,7 +223,6 @@ lists them all.
   docker run --rm --read-only -p 127.0.0.1:4010:4010 localpay
   ```
 
-- **npm:** `npx localpay` in any job. It needs no secrets and no network.
 
 ## Examples
 

@@ -6,9 +6,11 @@ with npm (it is not part of the pnpm workspace).
 
 ```bash
 npm install
-npx localpay --webhook http://127.0.0.1:3000/api/webhooks                     # terminal 1
+pnpm localpay --webhook http://127.0.0.1:3000/api/webhooks                     # terminal 1
 LOCALPAY_URL=http://127.0.0.1:4010 NEXT_PUBLIC_LOCALPAY_URL=http://127.0.0.1:4010 npm run dev   # terminal 2
 ```
+
+> LocalPay is not on npm. Run `pnpm localpay` in a [clone of the repository](https://github.com/karthikrshet/localpay#quickstart).
 
 `npm test` calls the route handlers directly against a LocalPay on 127.0.0.1:4010.
 Unset both variables to use Razorpay test mode with your own keys.

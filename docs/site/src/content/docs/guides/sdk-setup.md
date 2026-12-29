@@ -8,28 +8,17 @@ The SDKs add `/v1` to every path themselves, so the base URL is the **host only*
 
 ## Node.js (`razorpay`)
 
-The Node SDK hard-codes its host and has no option to change it. `@localpay/shim-node`
-sets the base URL on the SDK's HTTP client and turns "server not running" into a clear
-error.
-
-```bash
-npm install --save-dev @localpay/shim-node
-```
+The Node SDK hard-codes its host and has no option to change it, so change the address of its HTTP client:
 
 ```js
 import Razorpay from 'razorpay';
-import { pointAtLocalPay } from '@localpay/shim-node';
 
 export const razorpay = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET });
-if (process.env.LOCALPAY_URL) pointAtLocalPay(razorpay, process.env.LOCALPAY_URL);
+if (process.env.LOCALPAY_URL) razorpay.api.rq.defaults.baseURL = process.env.LOCALPAY_URL;
 ```
 
-Without the shim, the same effect is one line, but it relies on an undocumented property
-of the SDK:
-
-```js
-razorpay.api.rq.defaults.baseURL = 'http://127.0.0.1:4010';
-```
+This property is not documented by the SDK. [`packages/shims`](https://github.com/karthikrshet/localpay/tree/main/packages/shims)
+does the same and adds a readable error for when LocalPay is not running. It is not on npm, so copy the file if you want it.
 
 Verified with `razorpay` 2.9.8.
 

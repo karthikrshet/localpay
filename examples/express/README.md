@@ -3,9 +3,11 @@
 A one-file shop (`server.js`) that takes test payments through LocalPay.
 
 ```bash
-npx localpay --webhook http://127.0.0.1:3000/webhooks   # terminal 1
+pnpm localpay --webhook http://127.0.0.1:3000/webhooks   # terminal 1
 LOCALPAY_URL=http://127.0.0.1:4010 pnpm start            # terminal 2
 ```
+
+> LocalPay is not on npm. Run `pnpm localpay` in a [clone of the repository](https://github.com/karthikrshet/localpay#quickstart).
 
 Open http://127.0.0.1:3000, press **Buy**, then pick a scenario in the checkout popup.
 
