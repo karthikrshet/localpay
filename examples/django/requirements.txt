@@ -1,2 +1,2 @@
-django>=5.0
+django>=6.1.4
 razorpay>=2.0.1
