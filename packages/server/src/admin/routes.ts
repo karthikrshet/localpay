@@ -2,7 +2,7 @@
 // the dashboard shows exactly what an SDK would see.
 import { parseDuration, type AnyEvent, type ApiFaults, type Engine } from '@localpay/core';
 import { toApiError, toWireCustomer, toWireDispute, toWireOrder, toWirePayment, toWirePaymentLink, toWirePlan, toWireRefund, toWireSettlement, toWireSubscription, WEBHOOK_EVENTS } from '@localpay/provider-razorpay';
-import { BlockedTargetError, validateTargetUrl, type Dispatcher, type FaultConfig, type WebhookTarget } from '@localpay/webhooks';
+import { BlockedTargetError, validateTargetUrl, type Dispatcher, type WebhookTarget } from '@localpay/webhooks';
 import type { FastifyPluginCallback, FastifyReply } from 'fastify';
 import { z } from 'zod';
 import { checkAdminRequest, type AdminAuth } from './auth.ts';
