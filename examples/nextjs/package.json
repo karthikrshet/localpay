@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@localpay/shim-node": "file:../../packages/shims",
-    "next": "^15.5.0",
+    "next": "^16.5.3",
     "razorpay": "^2.9.8",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
