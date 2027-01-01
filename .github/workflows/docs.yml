@@ -1,6 +1,7 @@
 name: Docs
 
-# Builds the Starlight site and publishes it to GitHub Pages from main.
+# Builds the Starlight site on every change to the docs.
+# Publishing to GitHub Pages is started by hand, because Pages is not turned on for this repository.
 on:
   push:
     branches: [main]
@@ -34,6 +35,7 @@ jobs:
         with:
           path: docs/site/dist
   deploy:
+    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     permissions:
