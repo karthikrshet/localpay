@@ -10,3 +10,7 @@ packages:
 allowBuilds:
   esbuild: false
   sharp: false
+
+# Only until the packages above use a safe version themselves
+overrides:
+  ws: ^8.23.4
